@@ -1,0 +1,26 @@
+{
+  "name": "팜스튜디오",
+  "short_name": "팜스튜디오",
+  "description": "내 손안의 1인 AI 스튜디오 — 업무 보드 · 쇼츠 파이프라인 · AI 팀 허브",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E131F",
+  "theme_color": "#0E131F",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
