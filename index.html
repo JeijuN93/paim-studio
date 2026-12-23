@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="팜스튜디오">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>팜스튜디오</title>
+<title>팜스튜디오 2.0</title>
 <style>
 :root {
   --bg: #F5F6F8;
@@ -24,7 +24,11 @@
   --gold: #C69B45;
   --green: #16803C;
   --green-bg: #E7F5EC;
-  --nav-bg: rgba(255,255,255,0.92);
+  --amber: #A15C07;
+  --amber-bg: #FEF3C7;
+  --red: #B42318;
+  --red-bg: #FEE4E2;
+  --nav-bg: rgba(255,255,255,0.94);
   --border: rgba(17,19,24,0.08);
 }
 @media (prefers-color-scheme: dark) {
@@ -40,7 +44,11 @@
     --gold: #DFB762;
     --green: #4ADE80;
     --green-bg: rgba(74,222,128,0.14);
-    --nav-bg: rgba(18,23,36,0.92);
+    --amber: #FBBF24;
+    --amber-bg: rgba(251,191,36,0.15);
+    --red: #F87171;
+    --red-bg: rgba(248,113,113,0.15);
+    --nav-bg: rgba(18,23,36,0.94);
     --border: rgba(255,255,255,0.08);
   }
 }
@@ -54,16 +62,17 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
+  overflow-x: hidden;
 }
 body {
-  padding: calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
 }
 .wrap {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .header {
@@ -72,226 +81,177 @@ body {
   justify-content: space-between;
   gap: 10px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.ver { font-size: 11px; font-weight: 700; color: var(--gold); margin-left: 4px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
 }
-.brand img {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-}
-.brand h1 {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.badge {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--green);
-  background: var(--green-bg);
-  padding: 5px 10px;
-  border-radius: 999px;
-}
+.pill-ok { background: var(--green-bg); color: var(--green); }
+.pill-wait { background: var(--amber-bg); color: var(--amber); }
+.pill-err { background: var(--red-bg); color: var(--red); }
+.pill-muted { background: var(--fill); color: var(--quiet); }
 
 .hero {
-  background: linear-gradient(135deg, #131B2E 0%, #1B2844 100%);
+  background: linear-gradient(135deg, #131B2E 0%, #1C2A48 100%);
   color: #FFFFFF;
-  border-radius: 22px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.hero-label { font-size: 13px; color: rgba(255,255,255,0.75); margin: 0; }
-.hero-pct { font-size: 38px; font-weight: 800; margin: 2px 0 0; letter-spacing: -0.03em; }
-.hero-pct span { font-size: 20px; font-weight: 600; color: var(--gold); margin-left: 3px; }
-.bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #C69B45, #F0D284); width: 0%; transition: width 220ms ease; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.stat { background: rgba(255,255,255,0.09); border-radius: 12px; padding: 10px; }
-.stat-k { font-size: 11px; color: rgba(255,255,255,0.7); }
-.stat-v { font-size: 18px; font-weight: 700; margin-top: 2px; }
-
-.card {
-  background: var(--card);
   border-radius: 20px;
-  padding: 16px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
+.hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.hero-label { font-size: 12px; color: rgba(255,255,255,0.72); margin: 0; }
+.hero-pct { font-size: 34px; font-weight: 800; margin: 2px 0 0; letter-spacing: -0.03em; line-height: 1.05; }
+.hero-pct span { font-size: 18px; color: #DFB762; margin-left: 3px; }
+.bar-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #C69B45, #F0D284); width: 0%; transition: width 220ms ease; }
+.stats-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
+.stat { background: rgba(255,255,255,0.09); border-radius: 12px; padding: 9px 8px; text-align: center; }
+.stat-k { font-size: 11px; color: rgba(255,255,255,0.7); }
+.stat-v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+.alert {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.alert a {
+  color: var(--amber);
+  text-decoration: none;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .card-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
-.muted { font-size: 13px; color: var(--quiet); margin: 0; line-height: 1.45; }
+.muted { font-size: 12px; color: var(--quiet); margin: 0; line-height: 1.45; }
 
-.panel { display: none; flex-direction: column; gap: 14px; }
+.panel { display: none; flex-direction: column; gap: 12px; }
 .panel.active { display: flex; }
 
-.form-row { display: flex; gap: 8px; }
+.form-row { display: flex; gap: 7px; }
 .input, .select, .textarea {
   appearance: none;
   border: 0;
   background: var(--fill);
   color: var(--text);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14px;
   border-radius: 12px;
-  min-height: 46px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 12px;
   outline: none;
 }
 .input { flex: 1 1 auto; min-width: 0; }
-.textarea { width: 100%; min-height: 70px; padding: 11px 14px; resize: vertical; }
+.select { flex: 0 0 auto; max-width: 112px; }
+.textarea { width: 100%; min-height: 64px; padding: 10px 12px; resize: vertical; line-height: 1.4; }
 .input:focus, .textarea:focus { box-shadow: 0 0 0 2px var(--gold); }
 
 .btn {
-  appearance: none;
-  border: 0;
-  background: var(--key);
-  color: var(--on-key);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  min-height: 46px;
-  padding: 0 16px;
-  border-radius: 12px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
-  white-space: nowrap;
+  appearance: none; border: 0; background: var(--key); color: var(--on-key);
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  cursor: pointer; white-space: nowrap;
 }
 .btn:active { transform: scale(0.97); }
 .btn-soft { background: var(--fill); color: var(--text); }
+.btn-sm { min-height: 36px; padding: 0 11px; font-size: 12px; }
+
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; min-width: 0; }
+.chip {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  min-height: 36px; padding: 0 13px; border-radius: 999px; white-space: nowrap; flex: 0 0 auto;
+}
+.chip.active { background: var(--key); color: var(--on-key); }
 
 .list { display: flex; flex-direction: column; gap: 4px; }
-.row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 50px;
-  padding: 8px 6px;
-  border-radius: 12px;
-}
-.row:active { background: var(--fill); }
+.row { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 4px; border-radius: 10px; }
 .cb {
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
-  border: 1.5px solid var(--quiet);
-  background: transparent;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  margin: 0;
+  appearance: none; width: 22px; height: 22px; border-radius: 7px;
+  border: 1.5px solid var(--quiet); background: transparent; flex: 0 0 auto; margin: 0;
+  display: grid; place-items: center;
 }
 .cb:checked { background: var(--gold); border-color: var(--gold); }
 .cb:checked::after {
-  content: "";
-  width: 6px;
-  height: 11px;
-  border-right: 2.2px solid #0E131F;
-  border-bottom: 2.2px solid #0E131F;
+  content: ""; width: 5px; height: 10px;
+  border-right: 2.2px solid #0E131F; border-bottom: 2.2px solid #0E131F;
   transform: rotate(45deg) translate(-1px, -1px);
 }
 .row-body { flex: 1 1 auto; min-width: 0; }
-.row-title { font-size: 15px; line-height: 1.35; }
+.row-title { font-size: 14px; line-height: 1.35; }
 .row.done .row-title { color: var(--quiet); text-decoration: line-through; }
-.row-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.row-sub { font-size: 11px; color: var(--quiet); margin-top: 2px; }
 
-.short-card {
-  background: var(--fill);
-  border-radius: 14px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.short-title { margin: 0; font-size: 15px; font-weight: 700; }
-.stages { display: flex; flex-wrap: wrap; gap: 6px; }
+.staff-strip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+.staff-mini { background: var(--fill); border-radius: 12px; padding: 9px 10px; min-width: 0; }
+.staff-mini strong { display: block; font-size: 13px; }
+.staff-mini span { display: block; font-size: 11px; color: var(--quiet); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.item-card { background: var(--fill); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+.item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.item-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.stages { display: flex; flex-wrap: wrap; gap: 5px; }
 .stage {
-  appearance: none;
-  border: 0;
-  background: var(--card);
-  color: var(--quiet);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  min-height: 36px;
-  padding: 0 11px;
-  border-radius: 999px;
+  appearance: none; border: 0; background: var(--card); color: var(--quiet);
+  font-family: inherit; font-size: 11px; font-weight: 600;
+  min-height: 32px; padding: 0 9px; border-radius: 999px;
 }
 .stage.active { background: var(--key); color: var(--on-key); }
 
-.link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+.rev-field label { display: block; font-size: 11px; color: var(--quiet); margin-bottom: 3px; }
+.rev-field input { width: 100%; min-height: 40px; font-size: 14px; background: var(--card); }
+
 .prompt-pre {
-  margin: 0;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--fill);
-  font-size: 13px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  user-select: text;
-  -webkit-user-select: text;
+  margin: 0; padding: 11px; border-radius: 12px; background: var(--fill);
+  font-size: 12px; line-height: 1.5; white-space: pre-wrap; user-select: text; -webkit-user-select: text;
 }
 
-/* Native-style iPhone bottom tab bar */
+/* 5-tab iPhone bottom bar */
 .bottom-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: fixed; left: 0; right: 0; bottom: 0;
   background: var(--nav-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   border-top: 0.5px solid var(--border);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 5px 6px calc(8px + env(safe-area-inset-bottom));
   z-index: 40;
 }
 .nav-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--quiet);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  min-height: 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  border-radius: 12px;
+  appearance: none; border: 0; background: transparent; color: var(--quiet);
+  font-family: inherit; font-size: 10px; font-weight: 700;
+  min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border-radius: 10px; padding: 0;
 }
 .nav-btn.active { color: var(--text); }
-.nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 .toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(84px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  background: var(--key);
-  color: var(--on-key);
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease;
-  z-index: 60;
+  position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--key); color: var(--on-key); padding: 8px 15px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 160ms ease; z-index: 60;
 }
 .toast.show { opacity: 1; }
 </style>
@@ -301,90 +261,181 @@ body {
   <header class="header">
     <div class="brand">
       <img src="apple-touch-icon.png" alt="팜스튜디오">
-      <h1>팜스튜디오</h1>
+      <h1>팜스튜디오<span class="ver">2.0</span></h1>
     </div>
-    <span class="badge">3/3 연결됨</span>
+    <span class="pill pill-ok">5 DB 연동 준비</span>
   </header>
 
-  <section class="hero">
-    <div>
-      <p class="hero-label">전체 업무 진행률</p>
-      <p class="hero-pct" id="pct">0<span>%</span></p>
-    </div>
-    <div class="bar-track"><div class="bar-fill" id="bar"></div></div>
-    <div class="stats">
-      <div class="stat"><div class="stat-k">남은 업무</div><div class="stat-v" id="stOpen">0건</div></div>
-      <div class="stat"><div class="stat-k">쇼츠 진행</div><div class="stat-v" id="stShorts">0편</div></div>
-      <div class="stat"><div class="stat-k">동기화</div><div class="stat-v">Notion</div></div>
-    </div>
-  </section>
+  <!-- TAB 1: 홈 -->
+  <section class="panel active" id="p-home">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <p class="hero-label">전체 업무 완료율</p>
+          <p class="hero-pct" id="pct">0<span>%</span></p>
+        </div>
+        <div style="text-align:right">
+          <p class="hero-label">순이익(누적)</p>
+          <p class="hero-pct" id="heroProfit" style="font-size:22px">0<span>원</span></p>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="bar"></div></div>
+      <div class="stats-4">
+        <div class="stat"><div class="stat-k">남은 업무</div><div class="stat-v" id="stOpen">0</div></div>
+        <div class="stat"><div class="stat-k">제작중</div><div class="stat-v" id="stProd">0</div></div>
+        <div class="stat"><div class="stat-k">AI 직원</div><div class="stat-v">6명</div></div>
+        <div class="stat"><div class="stat-k">승인대기</div><div class="stat-v" id="stWait">0</div></div>
+      </div>
+    </section>
 
-  <!-- BOARD -->
-  <section class="panel active" id="p-board">
+    <div class="alert" id="approvalBanner">
+      <span>승인 대기: 쇼츠 #01 (Ai로 시간아끼기)</span>
+      <a href="https://drive.google.com/file/d/14OEi_NdRlsBofZnO59dHMzG_JqYNGLS5/view?usp=drivesdk" target="_blank" rel="noopener">영상 보기 ›</a>
+    </div>
+
     <div class="card">
       <div class="card-head">
-        <h2>업무 · 세팅 보드</h2>
+        <h2>오늘의 업무</h2>
         <span class="muted" id="tCount">0/0</span>
       </div>
       <form class="form-row" id="taskForm">
-        <input class="input" id="taskInput" placeholder="할 일이나 수익 아이디어 추가" required>
+        <input class="input" id="taskInput" placeholder="할 일이나 지시사항 추가" required>
         <button class="btn" type="submit">추가</button>
       </form>
       <div class="list" id="taskList"></div>
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>공용 허브 바로 열기</h2></div>
+      <div class="card-head">
+        <h2>AI 직원 상태</h2>
+        <span class="muted">6명 배정됨</span>
+      </div>
+      <div class="staff-strip" id="homeStaffStrip"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>공용 허브 바로가기</h2></div>
       <div class="link-grid">
         <a class="btn btn-soft" href="https://app.notion.com/p/Palm-Studio-43fe47e14a1281148ea0d163caf0839b" target="_blank" rel="noopener">Notion 허브</a>
         <a class="btn btn-soft" href="https://drive.google.com/drive/folders/1cYyRpWM-wVMXrBS4hTyCPji0yfEFO0Hy" target="_blank" rel="noopener">Google Drive</a>
       </div>
-      <a class="btn" href="https://drive.google.com/file/d/14OEi_NdRlsBofZnO59dHMzG_JqYNGLS5/view?usp=drivesdk" target="_blank" rel="noopener">쇼츠 #01 완성 영상 보기 (37초)</a>
     </div>
   </section>
 
-  <!-- SHORTS -->
-  <section class="panel" id="p-shorts">
+  <!-- TAB 2: 제작 -->
+  <section class="panel" id="p-studio">
     <div class="card">
-      <div class="card-head"><h2>쇼츠 제작 파이프라인</h2></div>
+      <div class="card-head">
+        <h2>콘텐츠 제작 파이프라인</h2>
+        <span class="muted">10단계 · 승인 전 게시 금지</span>
+      </div>
       <form class="form-row" id="shortForm">
-        <input class="input" id="shortInput" placeholder="새 쇼츠 주제 추가" required>
+        <input class="input" id="shortInput" placeholder="새 주제 입력 (예: AI 음악 루프)" required>
+        <select class="select" id="shortType" aria-label="유형">
+          <option value="쇼츠">쇼츠</option>
+          <option value="블로그">블로그</option>
+          <option value="AI 음악">AI 음악</option>
+        </select>
         <button class="btn" type="submit">추가</button>
       </form>
+      <div class="chips" id="contentFilters">
+        <button class="chip active" type="button" data-f="전체">전체</button>
+        <button class="chip" type="button" data-f="쇼츠">쇼츠</button>
+        <button class="chip" type="button" data-f="블로그">블로그</button>
+        <button class="chip" type="button" data-f="AI 음악">AI 음악</button>
+      </div>
       <div id="shortList" style="display:flex;flex-direction:column;gap:10px"></div>
     </div>
   </section>
 
-  <!-- TEAM -->
-  <section class="panel" id="p-team">
+  <!-- TAB 3: 직원 -->
+  <section class="panel" id="p-staff">
     <div class="card">
-      <div class="card-head"><h2>AI 팀 역할 분담</h2></div>
-      <p class="muted"><strong>기획·리서치팀 (Claude)</strong> — 훅·대본 작성, Claude Code + Notion MCP 자동화</p>
-      <p class="muted"><strong>쇼츠 제작팀 (미디어 AI)</strong> — 컷 이미지·영상·나레이션·자막 합성</p>
-      <p class="muted"><strong>운영·업무팀 (Notion · Drive · Gmail)</strong> — 실시간 양방향 DB, 파일 보관, 메일·일정 관리</p>
+      <div class="card-head">
+        <h2>AI 직원 목록 (6명)</h2>
+        <span class="muted">역할·비용·업무 지시</span>
+      </div>
+      <div id="staffList" style="display:flex;flex-direction:column;gap:10px"></div>
     </div>
     <div class="card">
       <div class="card-head"><h2>Claude · 쇼츠 40초 대본 템플릿</h2><span class="muted">길게 눌러 복사</span></div>
-      <pre class="prompt-pre">너는 1인 AI 스튜디오 팜스튜디오의 기획·대본 담당이야.
+      <pre class="prompt-pre">너는 팜스튜디오의 기획·대본 담당이야.
 아래 주제로 유튜브 쇼츠(40초, 약 250자) 대본을 써 줘.
-- 주제: [여기에 주제 입력]
-- 형식: 훅 3안 / 추천 1안 내레이션 / 6~8컷 프롬프트 / 제목 3안·해시태그 5개</pre>
+- 주제: [주제 입력]
+- 형식: 첫 3초 훅 3안 / 추천 1안 내레이션 / 6~8컷 프롬프트 / 제목 3안·해시태그 5개</pre>
+    </div>
+  </section>
+
+  <!-- TAB 4: 자동화 -->
+  <section class="panel" id="p-auto">
+    <div class="card">
+      <div class="card-head"><h2>자동화 · 파이프라인 현황</h2></div>
+      <div class="list">
+        <div class="row"><div class="row-body"><div class="row-title">쇼츠 10단계 제작 흐름</div><div class="row-sub">기획 → 조사 → 대본 → 이미지 → 음성/음악 → 합성 → 검수 → 승인</div></div><span class="pill pill-ok">정상</span></div>
+        <div class="row"><div class="row-body"><div class="row-title">Notion 5개 DB 구조</div><div class="row-sub">기존 3 DB 확장 + 수익화·자산 DB 신설 완료</div></div><span class="pill pill-ok">정상</span></div>
+        <div class="row"><div class="row-body"><div class="row-title">Google Drive 폴더 분류</div><div class="row-sub">01_대본_기획 ~ 05_정산_자료 (5개)</div></div><span class="pill pill-ok">정상</span></div>
+        <div class="row"><div class="row-body"><div class="row-title">GitHub Pages 자동 배포</div><div class="row-sub">JeijuN93/paim-studio · main 브랜치</div></div><span class="pill pill-ok">정상</span></div>
+        <div class="row"><div class="row-body"><div class="row-title">YouTube 자동 업로드</div><div class="row-sub">사용자 최종 승인 필수 · OAuth 연동 전</div></div><span class="pill pill-wait">승인/대기</span></div>
+      </div>
+      <div class="link-grid">
+        <a class="btn btn-soft" href="https://app.notion.com/p/43fe47e14a1281a899ddc07bfa4d27a1" target="_blank" rel="noopener">파일·자산 DB</a>
+        <a class="btn btn-soft" href="https://app.notion.com/p/43fe47e14a1281d0a55cdf49acacb3ae" target="_blank" rel="noopener">업무·자동화 DB</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>실행 이력 · 오류 메모</h2></div>
+      <form class="form-row" id="logForm">
+        <input class="input" id="logInput" placeholder="실행 결과나 오류 기록" required>
+        <select class="select" id="logStatus" aria-label="상태">
+          <option value="정상">정상</option>
+          <option value="오류">오류</option>
+          <option value="대기">대기</option>
+        </select>
+        <button class="btn" type="submit">기록</button>
+      </form>
+      <div class="list" id="logList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 수익 -->
+  <section class="panel" id="p-revenue">
+    <div class="card">
+      <div class="card-head">
+        <h2>수익화 실험 · 비용 분석</h2>
+        <span class="muted">로컬 즉시 계산</span>
+      </div>
+      <div class="rev-grid">
+        <div class="stat" style="background:var(--fill)"><div class="stat-k" style="color:var(--quiet)">총 매출</div><div class="stat-v" id="revSales">0원</div></div>
+        <div class="stat" style="background:var(--fill)"><div class="stat-k" style="color:var(--quiet)">제작 비용</div><div class="stat-v" id="revCost">0원</div></div>
+        <div class="stat" style="background:var(--fill)"><div class="stat-k" style="color:var(--quiet)">투입 시간</div><div class="stat-v" id="revTime">0분</div></div>
+      </div>
+      <div id="revList" style="display:flex;flex-direction:column;gap:10px"></div>
+      <a class="btn btn-soft" href="https://app.notion.com/p/43fe47e14a12819286fdf214724328c9" target="_blank" rel="noopener">Notion 수익화 실험 DB 열기</a>
     </div>
   </section>
 </div>
 
 <nav class="bottom-nav" role="tablist">
-  <button class="nav-btn active" data-t="board" role="tab">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-    <span>보드</span>
+  <button class="nav-btn active" data-t="home" role="tab">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>홈</span>
   </button>
-  <button class="nav-btn" data-t="shorts" role="tab">
+  <button class="nav-btn" data-t="studio" role="tab">
     <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9 16 12 10 15 10 9"/></svg>
-    <span>쇼츠</span>
+    <span>제작</span>
   </button>
-  <button class="nav-btn" data-t="team" role="tab">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
-    <span>AI 팀</span>
+  <button class="nav-btn" data-t="staff" role="tab">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c0-3 2.8-5.5 6.5-5.5s6.5 2.5 6.5 5.5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M17.5 14c2.4 0 4 1.5 4 4"/></svg>
+    <span>직원</span>
+  </button>
+  <button class="nav-btn" data-t="auto" role="tab">
+    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <span>자동화</span>
+  </button>
+  <button class="nav-btn" data-t="revenue" role="tab">
+    <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+    <span>수익</span>
   </button>
 </nav>
 
@@ -394,68 +445,127 @@ body {
 (function () {
   var KEY_T = "ps_tasks_v1";
   var KEY_S = "ps_shorts_v1";
-  var STAGES = ["아이디어", "대본", "제작", "검수", "완료"];
+  var KEY_STAFF = "ps_staff_notes_v1";
+  var KEY_LOG = "ps_auto_log_v1";
+  var KEY_REV = "ps_rev_v1";
+
+  var STAGES = ["기획", "조사", "대본", "이미지", "음성/음악", "영상합성", "검수", "승인대기", "업로드완료", "성과분석"];
+  var STAGE_OWNER = {
+    "기획": "GPT", "조사": "Neon", "대본": "Claude Code", "이미지": "GPT",
+    "음성/음악": "Muse", "영상합성": "Pickle", "검수": "GPT",
+    "승인대기": "사용자", "업로드완료": "Pickle", "성과분석": "Gemini"
+  };
 
   var DEFAULT_TASKS = [
-    { id: "t1", text: "Notion 메인 허브 & DB 3개 구축", cat: "세팅", done: true },
+    { id: "t1", text: "Notion 메인 허브 & 5개 DB 구축 완료", cat: "세팅", done: true },
     { id: "t2", text: "Google Drive 폴더 5개 생성", cat: "세팅", done: true },
     { id: "t3", text: "Claude 웹/앱 + Claude Code 전략 확정", cat: "세팅", done: true },
     { id: "t4", text: "쇼츠 #01 (AI로 시간 아끼기) 영상 제작", cat: "쇼츠", done: true },
-    { id: "t5", text: "첫 쇼츠 채널 니치 확정하기", cat: "쇼츠", done: false },
-    { id: "t6", text: "쇼츠 #01 검수 후 업로드 여부 결정", cat: "수익", done: false }
+    { id: "t5", text: "Neon·Muse 실제 서비스명 확정하기", cat: "세팅", done: false },
+    { id: "t6", text: "쇼츠 #01 검수 후 업로드 승인 여부 결정", cat: "수익", done: false }
   ];
 
   var DEFAULT_SHORTS = [
-    { id: "s1", title: "Ai로 시간아끼기", stage: "검수", hook: "하루에 딱 1시간, 아무것도 안 하고 돌려받는 방법 알려드릴게요." },
-    { id: "s2", title: "혼자 운영하는 1인 AI 회사 세팅기 (Ep.1)", stage: "대본", hook: "직원 0명인데 팀이 3개? 제 AI 작업실 보여드릴게요." }
+    { id: "s1", title: "Ai로 시간아끼기", type: "쇼츠", stage: "승인대기", approved: false, hook: "하루에 딱 1시간, 아무것도 안 하고 돌려받는 방법 알려드릴게요." },
+    { id: "s2", title: "혼자 운영하는 1인 AI 회사 세팅기 (Ep.1)", type: "쇼츠", stage: "대본", approved: false, hook: "직원 0명인데 팀이 3개? 제 AI 작업실 보여드릴게요." }
+  ];
+
+  var STAFF = [
+    { id: "gpt", name: "GPT", role: "총괄 기획 · 검수 · 이미지", status: "수동협업", cost: "기존 구독" },
+    { id: "gemini", name: "Gemini", role: "자료 분석 · 성과 보조", status: "수동협업", cost: "기존 구독" },
+    { id: "neon", name: "Neon", role: "트렌드 · 자료 조사", status: "연동대기", cost: "무료/포함" },
+    { id: "muse", name: "Muse", role: "AI 음악 · 음성(TTS)", status: "운영중", cost: "무료/포함" },
+    { id: "claude", name: "Claude Code", role: "개발 · 대본 · 자동화", status: "운영중", cost: "기존 구독" },
+    { id: "pickle", name: "Pickle", role: "정리 · 합성 · 승인 후 업로드", status: "운영중", cost: "무료/포함" }
+  ];
+
+  var DEFAULT_LOG = [
+    { id: "l1", text: "Phase 2: PWA 5탭 개편 및 GitHub 배포 준비", status: "정상", at: "12-23 17:20" },
+    { id: "l2", text: "Phase 1: Notion 3 DB 확장 + 2 DB 신설 완료", status: "정상", at: "12-23 17:19" },
+    { id: "l3", text: "쇼츠 #01 (37초 MP4) 합성·드라이브 업로드", status: "정상", at: "12-23 16:32" }
+  ];
+
+  var DEFAULT_REV = [
+    { id: "r1", name: "유튜브 쇼츠", sales: 0, cost: 0, mins: 60 },
+    { id: "r2", name: "블로그", sales: 0, cost: 0, mins: 0 },
+    { id: "r3", name: "AI 음악", sales: 0, cost: 0, mins: 0 },
+    { id: "r4", name: "제휴 마케팅", sales: 0, cost: 0, mins: 0 }
   ];
 
   function load(k, def) {
-    try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; }
+    try {
+      var raw = localStorage.getItem(k);
+      if (!raw) return def;
+      return JSON.parse(raw);
+    } catch (e) { return def; }
   }
   function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
 
   var tasks = load(KEY_T, DEFAULT_TASKS);
-  var shorts = load(KEY_S, DEFAULT_SHORTS);
+  var rawShorts = load(KEY_S, DEFAULT_SHORTS);
+  var shorts = rawShorts.map(function (s) {
+    var st = s.stage;
+    if (st === "아이디어") st = "기획";
+    if (st === "제작") st = "영상합성";
+    if (st === "검수") st = "승인대기";
+    if (st === "완료") st = "업로드완료";
+    return Object.assign({ type: "쇼츠", approved: false }, s, { stage: st });
+  });
+  var staffNotes = load(KEY_STAFF, {});
+  var logs = load(KEY_LOG, DEFAULT_LOG);
+  var revs = load(KEY_REV, DEFAULT_REV);
+  var contentFilter = "전체";
 
   function toast(m) {
     var t = document.getElementById("toast");
-    t.textContent = m;
-    t.classList.add("show");
+    t.textContent = m; t.classList.add("show");
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { t.classList.remove("show"); }, 1400);
+  }
+
+  function pillClass(st) {
+    if (st === "운영중" || st === "정상") return "pill pill-ok";
+    if (st === "오류") return "pill pill-err";
+    if (st === "연동대기" || st === "대기") return "pill pill-wait";
+    return "pill pill-muted";
   }
 
   function renderStats() {
     var done = tasks.filter(function (x) { return x.done; }).length;
     var pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+    var wait = shorts.filter(function (s) { return s.stage === "승인대기" && !s.approved; }).length;
+    var prod = shorts.filter(function (s) { return s.stage !== "업로드완료" && s.stage !== "성과분석"; }).length;
+    var sales = revs.reduce(function (a, r) { return a + (Number(r.sales) || 0); }, 0);
+    var cost = revs.reduce(function (a, r) { return a + (Number(r.cost) || 0); }, 0);
+    var mins = revs.reduce(function (a, r) { return a + (Number(r.mins) || 0); }, 0);
+    var profit = sales - cost;
+
     document.getElementById("pct").innerHTML = pct + "<span>%</span>";
     document.getElementById("bar").style.width = pct + "%";
+    document.getElementById("heroProfit").innerHTML = profit.toLocaleString("ko-KR") + "<span>원</span>";
     document.getElementById("stOpen").textContent = (tasks.length - done) + "건";
-    document.getElementById("stShorts").textContent = shorts.filter(function (s) { return s.stage !== "완료"; }).length + "편";
+    document.getElementById("stProd").textContent = prod + "편";
+    document.getElementById("stWait").textContent = wait + "건";
     document.getElementById("tCount").textContent = done + "/" + tasks.length;
+    document.getElementById("revSales").textContent = sales.toLocaleString("ko-KR") + "원";
+    document.getElementById("revCost").textContent = cost.toLocaleString("ko-KR") + "원";
+    document.getElementById("revTime").textContent = mins.toLocaleString("ko-KR") + "분";
+    document.getElementById("approvalBanner").style.display = wait > 0 ? "flex" : "none";
   }
 
   function renderTasks() {
     var box = document.getElementById("taskList");
     box.innerHTML = "";
     tasks.forEach(function (t) {
-      var r = document.createElement("div");
-      r.className = "row" + (t.done ? " done" : "");
-      var cb = document.createElement("input");
-      cb.type = "checkbox"; cb.className = "cb"; cb.checked = t.done;
-      cb.addEventListener("change", function () {
-        t.done = cb.checked; save(KEY_T, tasks); renderTasks();
-      });
+      var r = document.createElement("div"); r.className = "row" + (t.done ? " done" : "");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "cb"; cb.checked = t.done;
+      cb.addEventListener("change", function () { t.done = cb.checked; save(KEY_T, tasks); renderTasks(); });
       var b = document.createElement("div"); b.className = "row-body";
-      b.addEventListener("click", function () {
-        t.done = !t.done; save(KEY_T, tasks); renderTasks();
-      });
+      b.addEventListener("click", function () { t.done = !t.done; save(KEY_T, tasks); renderTasks(); });
       b.innerHTML = '<div class="row-title"></div><div class="row-sub"></div>';
       b.firstChild.textContent = t.text;
-      b.lastChild.textContent = t.cat;
-      r.appendChild(cb); r.appendChild(b);
-      box.appendChild(r);
+      b.lastChild.textContent = t.cat || "일상";
+      r.appendChild(cb); r.appendChild(b); box.appendChild(r);
     });
     renderStats();
   }
@@ -463,43 +573,155 @@ body {
   function renderShorts() {
     var box = document.getElementById("shortList");
     box.innerHTML = "";
-    shorts.forEach(function (s) {
-      var c = document.createElement("div"); c.className = "short-card";
-      var h = document.createElement("p"); h.className = "short-title"; h.textContent = s.title;
+    var list = contentFilter === "전체" ? shorts : shorts.filter(function (s) { return (s.type || "쇼츠") === contentFilter; });
+    if (!list.length) {
+      var e = document.createElement("p"); e.className = "muted"; e.textContent = "이 유형에 등록된 콘텐츠가 없어요.";
+      box.appendChild(e); renderStats(); return;
+    }
+    list.forEach(function (s) {
+      var c = document.createElement("div"); c.className = "item-card";
+      var top = document.createElement("div"); top.className = "item-top";
+      var h = document.createElement("p"); h.className = "item-title"; h.textContent = s.title;
+      var badge = document.createElement("span"); badge.className = "pill pill-muted";
+      badge.textContent = (s.type || "쇼츠") + " · " + (STAGE_OWNER[s.stage] || "Pickle");
+      top.appendChild(h); top.appendChild(badge);
+
       var stRow = document.createElement("div"); stRow.className = "stages";
       STAGES.forEach(function (st) {
-        var btn = document.createElement("button");
-        btn.type = "button";
+        var btn = document.createElement("button"); btn.type = "button";
         btn.className = "stage" + (s.stage === st ? " active" : "");
         btn.textContent = st;
         btn.addEventListener("click", function () {
-          s.stage = st; save(KEY_S, shorts); renderShorts(); toast("단계 변경: " + st);
+          s.stage = st; save(KEY_S, shorts); renderShorts(); toast("단계: " + st);
         });
         stRow.appendChild(btn);
       });
+
+      var appRow = document.createElement("div"); appRow.className = "row"; appRow.style.minHeight = "36px"; appRow.style.padding = "2px 0";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "cb"; cb.checked = !!s.approved;
+      var lbl = document.createElement("span"); lbl.className = "muted";
+      lbl.textContent = s.approved ? "사용자 최종 승인됨 (업로드 가능)" : "최종 승인 전 (외부 게시 차단)";
+      cb.addEventListener("change", function () {
+        s.approved = cb.checked; save(KEY_S, shorts); renderShorts();
+        toast(s.approved ? "승인 완료" : "승인 해제");
+      });
+      appRow.appendChild(cb); appRow.appendChild(lbl);
+
       var ta = document.createElement("textarea"); ta.className = "textarea";
-      ta.placeholder = "첫 3초 훅 / 메모"; ta.value = s.hook || "";
+      ta.placeholder = "첫 3초 훅 / 작업 메모"; ta.value = s.hook || "";
       ta.addEventListener("change", function () { s.hook = ta.value; save(KEY_S, shorts); toast("저장됨"); });
-      c.appendChild(h); c.appendChild(stRow); c.appendChild(ta);
+
+      c.appendChild(top); c.appendChild(stRow); c.appendChild(appRow); c.appendChild(ta);
       box.appendChild(c);
+    });
+    renderStats();
+  }
+
+  function renderStaff() {
+    var strip = document.getElementById("homeStaffStrip");
+    strip.innerHTML = "";
+    var list = document.getElementById("staffList");
+    list.innerHTML = "";
+
+    STAFF.forEach(function (st) {
+      var mini = document.createElement("div"); mini.className = "staff-mini";
+      mini.innerHTML = "<strong></strong><span></span>";
+      mini.firstChild.textContent = st.name;
+      mini.lastChild.textContent = st.status;
+      strip.appendChild(mini);
+
+      var card = document.createElement("div"); card.className = "item-card";
+      var top = document.createElement("div"); top.className = "item-top";
+      var name = document.createElement("p"); name.className = "item-title"; name.textContent = st.name + " · " + st.role;
+      var p = document.createElement("span"); p.className = pillClass(st.status); p.textContent = st.status;
+      top.appendChild(name); top.appendChild(p);
+
+      var cost = document.createElement("p"); cost.className = "muted"; cost.textContent = "비용 구분: " + st.cost;
+      var ta = document.createElement("textarea"); ta.className = "textarea";
+      ta.placeholder = st.name + "에게 내릴 업무 지시 · 메모";
+      ta.value = staffNotes[st.id] || "";
+      ta.addEventListener("change", function () {
+        staffNotes[st.id] = ta.value; save(KEY_STAFF, staffNotes); toast("지시 저장됨");
+      });
+      card.appendChild(top); card.appendChild(cost); card.appendChild(ta);
+      list.appendChild(card);
+    });
+  }
+
+  function renderLogs() {
+    var box = document.getElementById("logList");
+    box.innerHTML = "";
+    logs.forEach(function (l) {
+      var r = document.createElement("div"); r.className = "row";
+      var b = document.createElement("div"); b.className = "row-body";
+      b.innerHTML = '<div class="row-title"></div><div class="row-sub"></div>';
+      b.firstChild.textContent = l.text;
+      b.lastChild.textContent = l.at || "";
+      var p = document.createElement("span"); p.className = pillClass(l.status); p.textContent = l.status;
+      r.appendChild(b); r.appendChild(p); box.appendChild(r);
+    });
+  }
+
+  function renderRev() {
+    var box = document.getElementById("revList");
+    box.innerHTML = "";
+    revs.forEach(function (rv) {
+      var c = document.createElement("div"); c.className = "item-card";
+      var top = document.createElement("div"); top.className = "item-top";
+      var h = document.createElement("p"); h.className = "item-title"; h.textContent = rv.name;
+      var net = (Number(rv.sales) || 0) - (Number(rv.cost) || 0);
+      var p = document.createElement("span"); p.className = net > 0 ? "pill pill-ok" : "pill pill-muted";
+      p.textContent = "순이익 " + net.toLocaleString("ko-KR") + "원";
+      top.appendChild(h); top.appendChild(p);
+
+      var g = document.createElement("div"); g.className = "rev-grid";
+      [["sales", "매출(원)"], ["cost", "비용(원)"], ["mins", "시간(분)"]].forEach(function (pair) {
+        var f = document.createElement("div"); f.className = "rev-field";
+        var lb = document.createElement("label"); lb.textContent = pair[1];
+        var inp = document.createElement("input"); inp.type = "number"; inp.className = "input"; inp.min = "0";
+        inp.value = rv[pair[0]] || 0;
+        inp.addEventListener("change", function () {
+          rv[pair[0]] = Number(inp.value) || 0;
+          save(KEY_REV, revs); renderRev(); renderStats(); toast("저장됨");
+        });
+        f.appendChild(lb); f.appendChild(inp); g.appendChild(f);
+      });
+      c.appendChild(top); c.appendChild(g); box.appendChild(c);
     });
     renderStats();
   }
 
   document.getElementById("taskForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var inp = document.getElementById("taskInput");
-    var v = inp.value.trim(); if (!v) return;
+    var inp = document.getElementById("taskInput"); var v = inp.value.trim(); if (!v) return;
     tasks.unshift({ id: "t" + Date.now(), text: v, cat: "일상", done: false });
     save(KEY_T, tasks); inp.value = ""; renderTasks(); toast("업무 추가됨");
   });
 
   document.getElementById("shortForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var inp = document.getElementById("shortInput");
+    var inp = document.getElementById("shortInput"); var tp = document.getElementById("shortType").value;
     var v = inp.value.trim(); if (!v) return;
-    shorts.unshift({ id: "s" + Date.now(), title: v, stage: "아이디어", hook: "" });
-    save(KEY_S, shorts); inp.value = ""; renderShorts(); toast("쇼츠 추가됨");
+    shorts.unshift({ id: "s" + Date.now(), title: v, type: tp, stage: "기획", approved: false, hook: "" });
+    save(KEY_S, shorts); inp.value = ""; renderShorts(); toast("콘텐츠 추가됨");
+  });
+
+  document.getElementById("logForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inp = document.getElementById("logInput"); var st = document.getElementById("logStatus").value;
+    var v = inp.value.trim(); if (!v) return;
+    var now = new Date();
+    var at = (now.getMonth() + 1) + "-" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    logs.unshift({ id: "l" + Date.now(), text: v, status: st, at: at });
+    save(KEY_LOG, logs); inp.value = ""; renderLogs(); toast("기록됨");
+  });
+
+  document.querySelectorAll("#contentFilters .chip").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      contentFilter = btn.getAttribute("data-f");
+      document.querySelectorAll("#contentFilters .chip").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderShorts();
+    });
   });
 
   document.querySelectorAll(".nav-btn").forEach(function (b) {
@@ -507,8 +729,15 @@ body {
       var id = b.getAttribute("data-t");
       document.querySelectorAll(".nav-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
       document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "p-" + id); });
+      sessionStorage.setItem("ps_tab", id);
     });
   });
+
+  var lastTab = sessionStorage.getItem("ps_tab");
+  if (lastTab) {
+    var mb = document.querySelector('.nav-btn[data-t="' + lastTab + '"]');
+    if (mb) mb.click();
+  }
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(function () {});
@@ -516,6 +745,9 @@ body {
 
   renderTasks();
   renderShorts();
+  renderStaff();
+  renderLogs();
+  renderRev();
 })();
 </script>
 </body>
