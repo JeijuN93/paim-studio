@@ -466,6 +466,7 @@ body {
   ];
 
   var DEFAULT_SHORTS = [
+    { id: "s_cat1", title: "늦게 들어온 집사 앞에서 조용히 재판 여는 고양이", type: "쇼츠", stage: "승인대기", approved: false, hook: "피고 집사, 지금 몇 시인지 아냐옹? 판결: 츄르 3개 즉시 압수!" },
     { id: "s1", title: "Ai로 시간아끼기", type: "쇼츠", stage: "승인대기", approved: false, hook: "하루에 딱 1시간, 아무것도 안 하고 돌려받는 방법 알려드릴게요." },
     { id: "s2", title: "혼자 운영하는 1인 AI 회사 세팅기 (Ep.1)", type: "쇼츠", stage: "대본", approved: false, hook: "직원 0명인데 팀이 3개? 제 AI 작업실 보여드릴게요." }
   ];
@@ -611,7 +612,31 @@ body {
       ta.placeholder = "첫 3초 훅 / 작업 메모"; ta.value = s.hook || "";
       ta.addEventListener("change", function () { s.hook = ta.value; save(KEY_S, shorts); toast("저장됨"); });
 
-      c.appendChild(top); c.appendChild(stRow); c.appendChild(appRow); c.appendChild(ta);
+      var reqBtn = document.createElement("button");
+      reqBtn.type = "button";
+      reqBtn.className = "btn btn-sm";
+      reqBtn.textContent = "피클 제작 요청 복사";
+      reqBtn.addEventListener("click", function () {
+        var reqText = "[팜스튜디오 제작 요청]\n유형: " + (s.type || "쇼츠") +
+          "\n주제: " + s.title +
+          "\n현재 단계: " + s.stage +
+          (s.hook ? "\n메모/훅: " + s.hook : "") +
+          "\n요청: 대본 + 움직이는 AI 영상 + 한국어 자막으로 제작하고 Drive·Notion에 등록해 줘.";
+        var fallbackCopy = function () {
+          var tmp = document.createElement("textarea");
+          tmp.value = reqText;
+          tmp.style.position = "fixed"; tmp.style.opacity = "0";
+          document.body.appendChild(tmp); tmp.focus(); tmp.select();
+          try { document.execCommand("copy"); toast("요청 문구 복사됨!"); }
+          catch (e) { window.prompt("아래 문구를 복사해 피클에 붙여 넣으세요:", reqText); }
+          document.body.removeChild(tmp);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(reqText).then(function () { toast("요청 문구 복사됨!"); }, fallbackCopy);
+        } else { fallbackCopy(); }
+      });
+
+      c.appendChild(top); c.appendChild(stRow); c.appendChild(appRow); c.appendChild(ta); c.appendChild(reqBtn);
       box.appendChild(c);
     });
     renderStats();

@@ -1,4 +1,4 @@
-const CACHE_NAME = "palm-studio-v2.1";
+const CACHE_NAME = "palm-studio-v2.2";
 const ASSETS = [
   "./",
   "./index.html",
