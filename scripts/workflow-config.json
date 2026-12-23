@@ -1,0 +1,39 @@
+{
+  "project": "팜스튜디오 (Palm Studio) 2.0",
+  "repo": "https://github.com/JeijuN93/paim-studio",
+  "pwa_url": "https://jeijun93.github.io/paim-studio/",
+  "notion": {
+    "hub_page_id": "43fe47e1-4a12-8114-8ea0-d163caf0839b",
+    "databases": {
+      "tasks": "43fe47e1-4a12-815b-86ca-000b41a89c14",
+      "shorts": "43fe47e1-4a12-815d-9e00-000bbf0b6477",
+      "staff_manual": "43fe47e1-4a12-8154-9e89-000be993ad3c",
+      "revenue": "43fe47e1-4a12-8165-8156-000b977fee35",
+      "assets": "43fe47e1-4a12-811e-90ec-000bfc4d19d1"
+    }
+  },
+  "drive_folders": {
+    "root": "1cYyRpWM-wVMXrBS4hTyCPji0yfEFO0Hy",
+    "01_scripts": "1GNFLmEXBh6qgmyr5ldmZIpvxKm6_xoxF",
+    "02_media": "1Ir3rh1ahEpszzE8FILYPm-B4uONtclrZ",
+    "03_audio": "1vYi6FchhIwQAVx8HmOAZzk2RdMLxsrTM",
+    "04_finals": "1_Zov37tMgz2tNUbldF6o38RT-uP5Lv51",
+    "05_finance": "1_1JLgKilSaiPjAXdMZi6YTOMP5KBoNhF"
+  },
+  "pipeline_stages": [
+    { "stage": "기획", "owner": "GPT", "requires_approval": false },
+    { "stage": "조사", "owner": "Neon", "requires_approval": false },
+    { "stage": "대본", "owner": "Claude Code", "requires_approval": false },
+    { "stage": "이미지", "owner": "GPT", "requires_approval": false },
+    { "stage": "음성/음악", "owner": "Muse", "requires_approval": false },
+    { "stage": "영상합성", "owner": "Pickle", "requires_approval": false },
+    { "stage": "검수", "owner": "GPT", "requires_approval": false },
+    { "stage": "승인대기", "owner": "사용자", "requires_approval": true },
+    { "stage": "업로드완료", "owner": "Pickle", "requires_approval": true },
+    { "stage": "성과분석", "owner": "Gemini", "requires_approval": false }
+  ],
+  "rules": {
+    "block_external_upload_without_approval": true,
+    "keep_secrets_out_of_repo": true
+  }
+}
