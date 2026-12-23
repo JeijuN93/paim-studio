@@ -254,6 +254,14 @@ body {
   font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 160ms ease; z-index: 60;
 }
 .toast.show { opacity: 1; }
+.ge-box { display: flex; flex-direction: column; gap: 10px; }
+.ge-out { background: var(--fill); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.ge-step { font-size: 12px; line-height: 1.45; }
+.ge-step strong { color: var(--text); }
+.ge-meta { font-size: 11px; color: var(--quiet); }
+.ge-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ge-warn { font-size: 11px; color: #b45309; background: rgba(245,158,11,0.12); padding: 6px 8px; border-radius: 8px; }
+.ge-mini-btn { appearance: none; border: 0; background: transparent; color: var(--accent, #2563eb); font-size: 12px; font-weight: 700; padding: 0; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -283,7 +291,7 @@ body {
       <div class="stats-4">
         <div class="stat"><div class="stat-k">남은 업무</div><div class="stat-v" id="stOpen">0</div></div>
         <div class="stat"><div class="stat-k">제작중</div><div class="stat-v" id="stProd">0</div></div>
-        <div class="stat"><div class="stat-k">AI 직원</div><div class="stat-v">6명</div></div>
+        <div class="stat"><div class="stat-k">AI 직원</div><div class="stat-v">7명</div></div>
         <div class="stat"><div class="stat-k">승인대기</div><div class="stat-v" id="stWait">0</div></div>
       </div>
     </section>
@@ -308,7 +316,7 @@ body {
     <div class="card">
       <div class="card-head">
         <h2>AI 직원 상태</h2>
-        <span class="muted">6명 배정됨</span>
+        <button class="ge-mini-btn" type="button" id="jumpEngineBtn">사고 엔진 2.0 ›</button>
       </div>
       <div class="staff-strip" id="homeStaffStrip"></div>
     </div>
@@ -352,8 +360,43 @@ body {
   <section class="panel" id="p-staff">
     <div class="card">
       <div class="card-head">
-        <h2>AI 직원 목록 (6명)</h2>
-        <span class="muted">역할·비용·업무 지시</span>
+        <h2>🧠 Genius Thinking Engine 2.0</h2>
+        <span class="pill pill-ok">0원 하이브리드</span>
+      </div>
+      <div class="ge-box">
+        <div class="chips" id="geModes">
+          <button class="chip" type="button" data-m="QUICK">QUICK</button>
+          <button class="chip active" type="button" data-m="STANDARD">STANDARD</button>
+          <button class="chip" type="button" data-m="DEEP">DEEP</button>
+          <button class="chip" type="button" data-m="GENIUS">GENIUS</button>
+        </div>
+        <p class="ge-meta" id="geModeMeta">일반 문제 해결·기획 (기본) · 2개 AI · 0원 (구독/피클 협업)</p>
+        <textarea class="textarea" id="geTaskInput" placeholder="예: 고양이 쇼츠 채널의 첫 달 수익화 전략과 테스트 실험 3개를 짜 줘" rows="2"></textarea>
+        <button class="btn" type="button" id="geRunBtn">사고 모델 자동 선정 & 프롬프트 생성</button>
+        <div id="geResult" style="display:none" class="ge-out">
+          <div id="geDupNotice" class="ge-warn" style="display:none"></div>
+          <div>
+            <p class="ge-meta" style="margin-bottom:4px">선정 사고 모델 (적용 순서)</p>
+            <div id="geModels" style="display:flex;flex-direction:column;gap:4px"></div>
+          </div>
+          <div>
+            <p class="ge-meta" style="margin-bottom:4px">배정 AI 직원 (실제 연결 상태 기준)</p>
+            <div id="geStaff" class="ge-chip-row"></div>
+          </div>
+          <pre class="prompt-pre" id="gePrompt" style="max-height:190px;overflow:auto"></pre>
+          <button class="btn btn-soft" type="button" id="geCopyBtn">통합 프롬프트 복사 (피클/AI 붙여넣기)</button>
+        </div>
+        <div id="geHistoryBox" style="display:none">
+          <p class="ge-meta" style="margin:4px 0">최근 실행 캐시 (최대 5건 · 중복 방지)</p>
+          <div class="list" id="geHistory"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>AI 직원 목록 (7명)</h2>
+        <span class="muted">Muse 보존 · Red Team 추가</span>
       </div>
       <div id="staffList" style="display:flex;flex-direction:column;gap:10px"></div>
     </div>
@@ -441,6 +484,7 @@ body {
 
 <div class="toast" id="toast"></div>
 
+<script src="./thinking-engine.js"></script>
 <script>
 (function () {
   var KEY_T = "ps_tasks_v1";
@@ -448,6 +492,7 @@ body {
   var KEY_STAFF = "ps_staff_notes_v1";
   var KEY_LOG = "ps_auto_log_v1";
   var KEY_REV = "ps_rev_v1";
+  var KEY_ENGINE = "ps_engine_runs_v1";
 
   var STAGES = ["기획", "조사", "대본", "이미지", "음성/음악", "영상합성", "검수", "승인대기", "업로드완료", "성과분석"];
   var STAGE_OWNER = {
@@ -471,13 +516,14 @@ body {
     { id: "s2", title: "혼자 운영하는 1인 AI 회사 세팅기 (Ep.1)", type: "쇼츠", stage: "대본", approved: false, hook: "직원 0명인데 팀이 3개? 제 AI 작업실 보여드릴게요." }
   ];
 
-  var STAFF = [
-    { id: "gpt", name: "GPT", role: "총괄 기획 · 검수 · 이미지", status: "수동협업", cost: "기존 구독" },
-    { id: "gemini", name: "Gemini", role: "자료 분석 · 성과 보조", status: "수동협업", cost: "기존 구독" },
-    { id: "neon", name: "Neon", role: "트렌드 · 자료 조사 (역할 별명)", status: "운영중", cost: "무료/포함" },
-    { id: "muse", name: "Muse", role: "AI 음악 · 음성 (역할 별명)", status: "운영중", cost: "무료/포함" },
-    { id: "claude", name: "Claude Code", role: "개발 · 대본 · 자동화", status: "운영중", cost: "기존 구독" },
-    { id: "pickle", name: "Pickle", role: "정리 · 합성 · 승인 후 업로드", status: "운영중", cost: "무료/포함" }
+  var STAFF = (window.PalmThinkingEngine && window.PalmThinkingEngine.STAFF_ROLES) ? window.PalmThinkingEngine.STAFF_ROLES : [
+    { id: "gpt", name: "GPT", role: "총괄 전략가", status: "수동협업", cost: "기존 구독", badge: "수동(복붙)" },
+    { id: "gemini", name: "Gemini", role: "리서치 담당", status: "수동협업", cost: "기존 구독", badge: "수동(복붙)" },
+    { id: "claude", name: "Claude", role: "기획·검증 담당", status: "수동협업", cost: "기존 구독", badge: "수동(복붙)" },
+    { id: "neon", name: "Neon", role: "시장 분석 담당 (역할 별명)", status: "운영중", cost: "무료/포함", badge: "연결(피클 리서치)" },
+    { id: "redteam", name: "Red Team", role: "반대 검증 담당 (신규)", status: "운영중", cost: "무료/포함", badge: "역할(체크/복붙)" },
+    { id: "muse", name: "Muse", role: "AI 음악·음성 (기존 보존)", status: "운영중", cost: "무료/포함", badge: "연결(피클 생성)" },
+    { id: "pickle", name: "Pickle", role: "실행·보관 담당", status: "운영중", cost: "무료/포함", badge: "연결됨" }
   ];
 
   var DEFAULT_LOG = [
@@ -768,11 +814,147 @@ body {
     navigator.serviceWorker.register("./sw.js").catch(function () {});
   }
 
+  function renderEngineHistory() {
+    var runs = load(KEY_ENGINE, []);
+    var box = document.getElementById("geHistoryBox");
+    var list = document.getElementById("geHistory");
+    if (!box || !list) return;
+    if (!runs.length) { box.style.display = "none"; return; }
+    box.style.display = "block";
+    list.innerHTML = "";
+    runs.slice(0, 5).forEach(function (r) {
+      var row = document.createElement("div"); row.className = "row";
+      var body = document.createElement("div"); body.className = "row-body";
+      var title = document.createElement("div"); title.className = "row-title"; title.textContent = r.task;
+      var sub = document.createElement("div"); sub.className = "row-sub"; sub.textContent = r.mode + " · " + r.models.map(function (m) { return m.id; }).join("→") + " · " + r.at;
+      body.appendChild(title); body.appendChild(sub);
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "ge-mini-btn"; btn.textContent = "불러오기";
+      btn.addEventListener("click", function () {
+        document.getElementById("geTaskInput").value = r.task;
+        setGeMode(r.mode);
+        showGeOutput(r, false);
+      });
+      row.appendChild(body); row.appendChild(btn);
+      list.appendChild(row);
+    });
+  }
+
+  var geMode = "STANDARD";
+  function setGeMode(m) {
+    if (!window.PalmThinkingEngine || !window.PalmThinkingEngine.MODES[m]) return;
+    geMode = m;
+    var info = window.PalmThinkingEngine.MODES[m];
+    document.querySelectorAll("#geModes .chip").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-m") === m);
+    });
+    var meta = document.getElementById("geModeMeta");
+    if (meta) meta.textContent = info.desc + " · " + info.aiTarget + " · " + info.estCostNote;
+  }
+
+  function showGeOutput(run, isDup) {
+    var resEl = document.getElementById("geResult");
+    var dupEl = document.getElementById("geDupNotice");
+    var modelsEl = document.getElementById("geModels");
+    var staffEl = document.getElementById("geStaff");
+    var promptEl = document.getElementById("gePrompt");
+    if (!resEl) return;
+    resEl.style.display = "flex";
+    if (isDup) {
+      dupEl.style.display = "block";
+      dupEl.textContent = "이미 같은 작업·모드로 실행한 기록(" + run.at + ")이 있어요. 캐시 결과를 불러왔어요.";
+    } else {
+      dupEl.style.display = "none";
+    }
+    modelsEl.innerHTML = "";
+    run.models.forEach(function (m) {
+      var d = document.createElement("div"); d.className = "ge-step";
+      d.innerHTML = "<strong></strong> <span class=\"pill\"></span> <span class=\"muted\"></span>";
+      d.children[0].textContent = m.order + ". " + m.name;
+      d.children[1].textContent = m.group;
+      d.children[2].textContent = "— " + m.reason;
+      modelsEl.appendChild(d);
+    });
+    staffEl.innerHTML = "";
+    run.staff.forEach(function (s) {
+      var sp = document.createElement("span");
+      sp.className = s.connected ? "pill pill-ok" : "pill pill-wait";
+      sp.textContent = s.name + " · " + (s.badge || s.status);
+      staffEl.appendChild(sp);
+    });
+    promptEl.textContent = run.prompt;
+  }
+
+  function copyPlainText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        toast("프롬프트 복사됨");
+      }).catch(function () {
+        window.prompt("길게 눌러 복사하세요", txt);
+      });
+    } else {
+      window.prompt("길게 눌러 복사하세요", txt);
+    }
+  }
+
+  var geModesWrap = document.getElementById("geModes");
+  if (geModesWrap) {
+    geModesWrap.querySelectorAll(".chip").forEach(function (btn) {
+      btn.addEventListener("click", function () { setGeMode(btn.getAttribute("data-m")); });
+    });
+  }
+  var geRunBtn = document.getElementById("geRunBtn");
+  if (geRunBtn && window.PalmThinkingEngine) {
+    geRunBtn.addEventListener("click", function () {
+      var inp = document.getElementById("geTaskInput");
+      var task = (inp.value || "").trim();
+      if (!task) { toast("분석할 작업을 입력해 주세요"); inp.focus(); return; }
+      var eng = window.PalmThinkingEngine;
+      var hash = eng.hashTask(task, geMode);
+      var runs = load(KEY_ENGINE, []);
+      var existing = null;
+      for (var i = 0; i < runs.length; i++) {
+        if (runs[i].hash === hash) { existing = runs[i]; break; }
+      }
+      if (existing) {
+        showGeOutput(existing, true);
+        toast("캐시된 결과 표시됨");
+        return;
+      }
+      var models = eng.selectModels(task, geMode);
+      var staff = eng.allocateStaff(geMode, task);
+      var prompt = eng.buildPrompt({ taskText: task, modeId: geMode, models: models, staff: staff });
+      var now = new Date();
+      var at = (now.getMonth() + 1) + "-" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      var run = { hash: hash, task: task, mode: geMode, models: models, staff: staff, prompt: prompt, at: at };
+      runs.unshift(run);
+      save(KEY_ENGINE, runs.slice(0, 15));
+      showGeOutput(run, false);
+      renderEngineHistory();
+      toast("사고 모델 선정 완료");
+    });
+  }
+  var geCopyBtn = document.getElementById("geCopyBtn");
+  if (geCopyBtn) {
+    geCopyBtn.addEventListener("click", function () {
+      var txt = document.getElementById("gePrompt").textContent;
+      if (!txt) return;
+      copyPlainText(txt);
+    });
+  }
+  var jumpEngineBtn = document.getElementById("jumpEngineBtn");
+  if (jumpEngineBtn) {
+    jumpEngineBtn.addEventListener("click", function () {
+      var b = document.querySelector('.nav-btn[data-t="staff"]');
+      if (b) b.click();
+    });
+  }
+
   renderTasks();
   renderShorts();
   renderStaff();
   renderLogs();
   renderRev();
+  renderEngineHistory();
 })();
 </script>
 </body>

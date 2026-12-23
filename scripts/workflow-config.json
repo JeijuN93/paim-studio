@@ -1,5 +1,6 @@
 {
   "project": "팜스튜디오 (Palm Studio) 2.0",
+  "engine": "Genius Thinking Engine 2.0 (Phase 2-3 · Free Hybrid Mode)",
   "repo": "https://github.com/JeijuN93/paim-studio",
   "pwa_url": "https://jeijun93.github.io/paim-studio/",
   "notion": {
@@ -20,19 +21,62 @@
     "04_finals": "1_Zov37tMgz2tNUbldF6o38RT-uP5Lv51",
     "05_finance": "1_1JLgKilSaiPjAXdMZi6YTOMP5KBoNhF"
   },
+  "staff_roles": [
+    { "id": "gpt", "name": "GPT", "role": "총괄 전략가", "connected": false, "mode": "수동협업" },
+    { "id": "gemini", "name": "Gemini", "role": "리서치 담당", "connected": false, "mode": "수동협업" },
+    { "id": "claude", "name": "Claude", "role": "기획 및 검증 담당", "connected": false, "mode": "수동협업" },
+    { "id": "neon", "name": "Neon", "role": "시장 분석 담당 (역할 별명)", "connected": true, "mode": "운영중" },
+    { "id": "redteam", "name": "Red Team", "role": "반대 검증 담당 (신규 추가)", "connected": true, "mode": "운영중" },
+    { "id": "muse", "name": "Muse", "role": "AI 음악·음성 (기존 보존)", "connected": true, "mode": "운영중" },
+    { "id": "pickle", "name": "Pickle", "role": "실행 및 보관 담당", "connected": true, "mode": "운영중" }
+  ],
+  "thinking_engine": {
+    "default_mode": "STANDARD",
+    "modes": ["QUICK", "STANDARD", "DEEP", "GENIUS"],
+    "models_existing": ["GI", "MDA", "CC", "PR", "IS", "IA", "TE", "CS", "IL", "IW"],
+    "models_added": [
+      "First Principles",
+      "Systems Thinking",
+      "Second-Order Thinking",
+      "Probabilistic Thinking",
+      "Inversion Thinking",
+      "Game Theory",
+      "Bayesian Thinking",
+      "Opportunity Cost Thinking",
+      "Adversarial Thinking",
+      "Experimental Thinking"
+    ],
+    "evaluation_rubric_estimated": {
+      "기대효과": 25,
+      "실현 가능성": 20,
+      "비용 효율성": 15,
+      "시간 효율성": 15,
+      "차별화": 15,
+      "위험 관리": 10
+    }
+  },
   "pipeline_stages": [
     { "stage": "기획", "owner": "GPT", "requires_approval": false },
     { "stage": "조사", "owner": "Neon", "requires_approval": false },
-    { "stage": "대본", "owner": "Claude Code", "requires_approval": false },
+    { "stage": "대본", "owner": "Claude", "requires_approval": false },
     { "stage": "이미지", "owner": "GPT", "requires_approval": false },
     { "stage": "음성/음악", "owner": "Muse", "requires_approval": false },
     { "stage": "영상합성", "owner": "Pickle", "requires_approval": false },
-    { "stage": "검수", "owner": "GPT", "requires_approval": false },
+    { "stage": "검수", "owner": "Red Team", "requires_approval": false },
     { "stage": "승인대기", "owner": "사용자", "requires_approval": true },
     { "stage": "업로드완료", "owner": "Pickle", "requires_approval": true },
     { "stage": "성과분석", "owner": "Gemini", "requires_approval": false }
   ],
+  "approval_required_actions": [
+    "외부 서비스 업로드",
+    "파일 삭제 및 덮어쓰기",
+    "게시물 공개",
+    "유료 서비스 결제",
+    "외부 계정에 대한 변경 작업"
+  ],
   "rules": {
+    "free_first": true,
+    "monthly_budget_target_krw": "10000-50000",
     "block_external_upload_without_approval": true,
     "keep_secrets_out_of_repo": true
   }

@@ -1,7 +1,8 @@
-const CACHE_NAME = "palm-studio-v2.2";
+const CACHE_NAME = "palm-studio-v2.3";
 const ASSETS = [
   "./",
   "./index.html",
+  "./thinking-engine.js",
   "./manifest.webmanifest",
   "./apple-touch-icon.png",
   "./icon-192.png",
